@@ -7,6 +7,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const path = require("node:path");
 const userDb = require("./db/queries/users.js");
+const LocalStrategy = require("passport-local").Strategy;
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
@@ -45,6 +46,11 @@ passport.deserializeUser(async(id, done)=>{
         done(err);
     }
 });
+
+app.use((req, res, next)=>{
+    res.locals.currentUser = req.user;
+    next();
+})
 
 app.use("/", indexRouter);
 

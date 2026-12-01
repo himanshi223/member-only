@@ -6,7 +6,20 @@
     <title>Home</title>
 </head>
 <body>
-    <h1>Welcome to our Club House!</h1>
-    <a href="/sign-up">Sign up to be a part of it!</a>
+    <% if(locals.currentUser){ %>
+        <h1>Welcome back, <%= currentUser.firstname %>!</h1>
+        <ul>
+            <li><a href="/messages">View All Messages</a></li>
+            <li><a href="/messages/create">Create New Message</a></li>
+            <% if(!currentUser.member){ %>
+                <li>Have Membership Code?<a href="/membership">Update membership status</a></li>
+            <% } %>
+            <li><a href="logout">Log Out</a></li>
+        </ul>
+    <% } else {%>
+        <h1>Welcome to our Club House!</h1>
+        <a href="/sign-up">Sign up to be a part of it!</a><br>
+        Already Signed up?<a href="/login">Login here</a>
+    <% } %>
 </body>
 </html>

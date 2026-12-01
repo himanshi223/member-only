@@ -1,6 +1,8 @@
 const {body, matchedData, validationResult} = require("express-validator");
 const usersDb = require("../db/queries/users.js");
 const bcrypt = require("bcrypt");
+const passport = require("passport");
+
 function getHomePage(req, res){
     res.render("index");
 }
@@ -12,7 +14,7 @@ function getSignUpForm(req, res){
 const validateUser = [
     body('firstName').trim().notEmpty().withMessage("First name is required"),
     body('lastName').trim().optional(),
-    body('email').trim().notEmpty().withMessage("Email is required").isEmail().withMessage("Email format is incorrect"), 
+    body('username').trim().notEmpty().withMessage("Email is required").isEmail().withMessage("Email format is incorrect"), 
     body('password').trim().notEmpty().withMessage("Password is required").isLength({min:8}).withMessage("Password must be 8 characters long"),
     body('confirmPassword').custom((value, {req}) => {
         return value === req.body.password;
@@ -37,4 +39,24 @@ const postSignUpForm = [validateUser,  async(req, res)=>{
     }
 }];
 
-module.exports = { getHomePage, getSignUpForm, postSignUpForm}
+function getLogInForm(req, res){
+    const errors = {msg: req.session.messages}
+    res.render("log-in-form", errors);
+}
+
+function getMembership(req, res){
+    res.render("membership-form");
+}
+
+async function postMembership(req, res){
+    if(req.body.code === process.env.SECRET_CODE){
+        await usersDb.updateMembershipStatus(req.user.id);
+        res.redirect("/")
+    }
+    else{
+        const errors = [{msg: "Your code is incorrect"}]
+        res.render("membership-form", {errors});
+    }
+}
+
+module.exports = { getHomePage, getSignUpForm, postSignUpForm, getLogInForm, getMembership, postMembership}
