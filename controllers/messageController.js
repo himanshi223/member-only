@@ -43,5 +43,33 @@ const addNewMessagePost = [
         await messageDb.createMessage(title, new Date(), message, userid);
         res.redirect("/messages");
     }
+];
+
+async function updateMessageGet(req, res){
+    try {
+        const {msgId} = req.params;
+        const messageDetails = await messageDb.getMessageById(msgId);
+        if(messageDetails.userid === req.user.id)
+            return res.render("update-message-form", {messageDetails});
+        else 
+            return res.send("You cannot edit this message")
+    } catch {
+        res.status(404).send("Internal Sever Error");
+    }
+}
+
+const updateMessagePost = [
+    messageValidation, 
+    async (req, res) => {
+        const errors = {msg: validationResult(req).array()};
+        if(errors.msg.length !== 0){
+            return res.status(400).render("new-message-form", {errors});
+        }
+        const {msgId} = req.params;
+        const {title, message} = matchedData(req);
+        await messageDb.updateMessage(msgId, title, message);
+        res.redirect("/messages");
+    }
 ]
-module.exports = {getAllMessages, addNewMessageGet, addNewMessagePost}
+
+module.exports = {getAllMessages, addNewMessageGet, addNewMessagePost, updateMessageGet, updateMessagePost}

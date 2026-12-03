@@ -17,8 +17,8 @@
                         <% if(locals.currentUser && currentUser.member){ %>
                             by <%= message.user %> (<%= message.addedon.toLocaleTimeString() %> <%= message.addedon.toLocaleDateString()%>) 
                         <% } %>
-                        <% if(message.userid === locals.currentUser.id){ %>
-                            <a href="/messages/update">Edit Message</a>
+                        <% if(locals.currentUser && message.userid === currentUser.id){ %>
+                            <a href="/messages/update/<%= message.id %>">Edit Message</a>
                         <% } %>
                     </div>
                 </li>

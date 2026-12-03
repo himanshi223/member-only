@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Message</title>
+</head>
+<body>
+    <h1>Edit Message</h1>
+    <% if(locals.currentUser) { %>
+        <form method="POST" action="/messages/update/<%=messageDetails.id%>">
+            <p>Fields marked with * are required.</p>
+            <div>
+                <label for="title">Title*</label>
+                <input for="title" name="title" type="text" value="<%= messageDetails.title %>" required>
+            </div>
+            <div>
+                <label for="message">Message*</label>
+                <textarea for="message" name="message" required><%= messageDetails.message %></textarea>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    <% } else { %>
+        Please <a href="/login">log in</a> or <a href="/sign-up">sign up</a> to add a message
+    <% } %>
+</body>
+</html>
