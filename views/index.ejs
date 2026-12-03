@@ -10,7 +10,7 @@
         <h1>Welcome back, <%= currentUser.firstname %>!</h1>
         <ul>
             <li><a href="/messages">View All Messages</a></li>
-            <li><a href="/messages/create">Create New Message</a></li>
+            <li><a href="/messages/add">Create New Message</a></li>
             <% if(!currentUser.member){ %>
                 <li>Have Membership Code?<a href="/membership">Update membership status</a></li>
             <% } %>

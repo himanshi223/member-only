@@ -1,0 +1,47 @@
+const messageDb = require("../db/queries/messages");
+const userDb = require("../db/queries/users");
+const {body, validationResult, matchedData} = require("express-validator");
+
+async function getAllMessagesWithUsers() {
+    const messages = await messageDb.getMessages();
+    console.log(messages);
+    for(const msg of messages){
+        const user = await userDb.getUserById(msg.userid);
+        msg.user = user.username;
+    }
+    return messages;
+}
+
+async function getAllMessages(req, res){
+    try{
+        const messages = await getAllMessagesWithUsers();
+        res.render("messages", {messages});
+    } catch(err){
+        console.error(err);
+        res.status(500).send("Internal Server Error");
+    }
+}
+
+function addNewMessageGet(req, res){
+    res.render("new-message-form");
+}
+
+const messageValidation = [
+    body("title").trim().notEmpty().withMessage("Title can not be empty"),
+    body("message").trim().notEmpty().withMessage("Message can not be empty.")
+]
+
+const addNewMessagePost = [
+    messageValidation,
+    async (req, res) => {
+        const errors = {msg: validationResult(req).array()};
+        if(errors.msg.length !== 0){
+            return res.status(400).render("new-message-form", {errors});
+        }
+        const {title, message} = matchedData(req);
+        const userid = req.user.id;
+        await messageDb.createMessage(title, new Date(), message, userid);
+        res.redirect("/messages");
+    }
+]
+module.exports = {getAllMessages, addNewMessageGet, addNewMessagePost}

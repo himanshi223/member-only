@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages</title>
+</head>
+<body>
+    <h1>Messages</h1>
+    <% if(locals.messages && messages.length >0){ %>
+        <ul>
+            <% messages.forEach(message => { %>
+                <li>
+                    <div>
+                        <h2><%= message.title %></h2>
+                        <p><%= message.message %></p>
+                        <% if(locals.currentUser && currentUser.member){ %>
+                            by <%= message.user %> (<%= message.addedon.toLocaleTimeString() %> <%= message.addedon.toLocaleDateString()%>) 
+                        <% } %>
+                        <% if(message.userid === locals.currentUser.id){ %>
+                            <a href="/messages/update">Edit Message</a>
+                        <% } %>
+                    </div>
+                </li>
+            <% }) %>
+        </ul>
+    <% } else {%>
+        <p>No messages yet!</p>
+    <% } %>
+    <% if(locals.currentUser) {%>
+        <a href="/messages/add">Add a message</a>
+    <% } else { %>
+        <a href="/login">Login</a> or <a href="/sign-up">Sign up</a> to add a message
+    <% } %>
+</body>
+</html>

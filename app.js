@@ -7,6 +7,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const path = require("node:path");
 const userDb = require("./db/queries/users.js");
+const messageRouter = require("./routes/messageRouter.js");
 const LocalStrategy = require("passport-local").Strategy;
 
 app.set("views", path.join(__dirname, "views"));
@@ -53,6 +54,7 @@ app.use((req, res, next)=>{
 })
 
 app.use("/", indexRouter);
+app.use("/messages", messageRouter);
 
 app.listen(PORT, (err)=>{
     if(err){
