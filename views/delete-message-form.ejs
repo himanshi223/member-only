@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Message</title>
+</head>
+<body>
+    <h1>Delete Message</h1>
+    <% if(locals.currentUser) { %>
+        <% if(currentUser.admin) { %>
+            <%- include("partial/errors.ejs") %>
+            <form method="POST" action="<%=locals.msgId%>">
+                <fieldset>
+                    <legend>Are you sure you want to delete this message?</legend>
+                    <div>
+                        <input id="yes" name="confirmation" type="radio" value="yes">
+                        <label for="yes">Yes</label>
+                    </div>
+                    <div>
+                        <input id="no" name="confirmation" type="radio" value="no">
+                        <label for="no">No</label>
+                    </div>
+                    <button type="submit">Submit</button>
+                </fieldset>
+            </form>
+        <% } else {%>
+            <p>Only admins can delete messages. Are you an <a href="/admin">Admin?</a></p>
+        <% } %>
+    <% } else {%>
+        <p>You are not logged in. <a href="/login">Login</a> to continue.</p>
+    <%}%>
+</body>
+</html>

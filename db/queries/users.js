@@ -30,4 +30,8 @@ async function updateMembershipStatus(id){
     await pool.query("UPDATE users SET member = true WHERE id = $1", [id]);
 }
 
-module.exports = {addUser, getUserByUsername, getUserById, updateMembershipStatus}
+async function updateAdminStatus(id){
+    await pool.query("UPDATE users SET admin = true WHERE id = $1", [id]);
+}
+
+module.exports = {addUser, getUserByUsername, getUserById, updateMembershipStatus, updateAdminStatus}

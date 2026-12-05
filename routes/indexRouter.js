@@ -24,4 +24,7 @@ indexRouter.get("/logout", (req, res, next) => {
 indexRouter.get("/membership", indexController.getMembership);
 indexRouter.post("/membership", indexController.postMembership);
 
+indexRouter.get("/admin", indexController.getAdmin);
+indexRouter.post("/admin", indexController.postAdmin);
+
 module.exports = indexRouter;

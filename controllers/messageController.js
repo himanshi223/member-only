@@ -72,4 +72,35 @@ const updateMessagePost = [
     }
 ]
 
-module.exports = {getAllMessages, addNewMessageGet, addNewMessagePost, updateMessageGet, updateMessagePost}
+async function deleteMessageGet(req, res){
+    if(req.user.admin){
+        const {msgId} = req.params;
+        return res.render("delete-message-form", {msgId});
+    }
+    else{
+        res.status(403).send("You do not have access to this page");
+    }
+}
+
+const confirmationValidation = [
+    body("confirmation").notEmpty().withMessage("Please select a option")
+];
+
+const deleteMessagePost = [
+    confirmationValidation,
+    async (req, res)=>{
+        console.log(validationResult(req).array());
+        const errors = validationResult(req).array();
+        if(errors.length !== 0){
+            return res.status(400).render("delete-message-form", {errors});
+        }
+        const {confirmation} = matchedData(req);
+        if(confirmation === "yes"){
+            const {msgId} = req.params;
+            await messageDb.deleteMessage(msgId);
+        }
+        res.redirect("/messages");
+    }
+]
+
+module.exports = {getAllMessages, addNewMessageGet, addNewMessagePost, updateMessageGet, updateMessagePost, deleteMessageGet, deleteMessagePost}

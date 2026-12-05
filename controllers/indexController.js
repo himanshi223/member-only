@@ -49,7 +49,7 @@ function getMembership(req, res){
 }
 
 async function postMembership(req, res){
-    if(req.body.code === process.env.SECRET_CODE){
+    if(req.body.code === process.env.MEMBER_SECRET_CODE){
         await usersDb.updateMembershipStatus(req.user.id);
         res.redirect("/")
     }
@@ -59,4 +59,19 @@ async function postMembership(req, res){
     }
 }
 
-module.exports = { getHomePage, getSignUpForm, postSignUpForm, getLogInForm, getMembership, postMembership}
+function getAdmin(req, res){
+    res.render("admin-form");
+}
+
+async function postAdmin(req, res){
+    if(req.body.code === process.env.ADMIN_SECRET_CODE){
+        await usersDb.updateAdminStatus(req.user.id);
+        res.redirect("/")
+    }
+    else{
+        const errors = [{msg: "Your code is incorrect"}]
+        res.render("admin-form", {errors});
+    }
+}
+
+module.exports = { getHomePage, getSignUpForm, postSignUpForm, getLogInForm, getMembership, postMembership, getAdmin, postAdmin}

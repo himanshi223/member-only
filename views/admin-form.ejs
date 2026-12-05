@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Form</title>
+</head>
+<body>
+    <% if(locals.currentUser) { %>
+        <h1>Admin form</h1>
+        <% if(locals.currentUser.admin) { %>
+            <p>You are already an admin!</p>
+        <% } else {%>
+            <%- include("partial/errors.ejs") %>
+            <form method="POST" action="/admin">
+                <div>
+                    <lable for="code">Secret Code</lable>
+                    <input type="password" id="code" name="code"/>
+                </div>
+                <button type="submit">Submit</button>
+            </form>
+        <% } %>
+    <% } else{ %>
+        <p>You are not currently logged in. Please <a href="./login">login</a> to continue.</p>
+    <% } %>
+</body>
+</html>

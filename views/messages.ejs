@@ -20,6 +20,9 @@
                         <% if(locals.currentUser && message.userid === currentUser.id){ %>
                             <a href="/messages/update/<%= message.id %>">Edit Message</a>
                         <% } %>
+                        <% if(locals.currentUser && currentUser.member && currentUser.admin){ %>
+                            <a href="/messages/delete/<%= message.id %>">Delete Message</a>
+                        <% } %>
                     </div>
                 </li>
             <% }) %>
